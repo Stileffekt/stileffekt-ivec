@@ -50,9 +50,9 @@ if ( ! class_exists( 'b_posts' ) ) {
 				'end_size'  => 2,
 				'mid_size'  => 1,
 				'prev_text' => stilpress__return_icon( 'Arrow-Left-1-Streamline-Ultimate' )
-					. '<span class="screen-reader-text">' . esc_html__( 'Previous page', 'stilpress' ) . '</span>',
+				               . '<span class="screen-reader-text">' . esc_html__( 'Previous page', 'stilpress' ) . '</span>',
 				'next_text' => '<span class="screen-reader-text">' . esc_html__( 'Next page', 'stilpress' ) . '</span>'
-					. stilpress__return_icon( 'Arrow-Right-1-Streamline-Ultimate' ),
+				               . stilpress__return_icon( 'Arrow-Right-1-Streamline-Ultimate' ),
 				'add_args'  => $this->active_filter > 0
 					? [ 'posts_category' => $this->active_filter ]
 					: [],
@@ -77,12 +77,12 @@ if ( ! class_exists( 'b_posts' ) ) {
 			$items_visible = $this->return_raw_data_value( 'items_visible', null );
 
 			if ( null === $items_visible ) {
-				$items_visible = $this->return_raw_data_value( 'items_count', -1 );
+				$items_visible = $this->return_raw_data_value( 'items_count', - 1 );
 			}
 
 			$items_visible = is_numeric( $items_visible ) && (int) $items_visible > 0
 				? (int) $items_visible
-				: -1;
+				: - 1;
 
 			$requested_filter = $filters_enabled && isset( $_GET['posts_category'] )
 				? wp_unslash( $_GET['posts_category'] )
@@ -106,7 +106,7 @@ if ( ! class_exists( 'b_posts' ) ) {
 				'post_type'      => 'post',
 				'post_status'    => 'publish',
 				'orderby'        => 'date',
-				'order'          => 'ASC',
+				'order'          => 'DESC',
 				'posts_per_page' => $items_visible,
 				'paged'          => $this->current_page,
 			];
@@ -127,7 +127,7 @@ if ( ! class_exists( 'b_posts' ) ) {
 			if ( $filters_enabled ) {
 				$filter_query_args                   = $args;
 				$filter_query_args['fields']         = 'ids';
-				$filter_query_args['posts_per_page'] = -1;
+				$filter_query_args['posts_per_page'] = - 1;
 				$filter_query_args['paged']          = 1;
 				$filter_query_args['no_found_rows']  = true;
 				$filter_query                        = new WP_Query( $filter_query_args );
@@ -173,8 +173,8 @@ if ( ! class_exists( 'b_posts' ) ) {
 				];
 			}
 
-			$query = new WP_Query( $args );
-			$posts = [];
+			$query               = new WP_Query( $args );
+			$posts               = [];
 			$this->max_num_pages = (int) $query->max_num_pages;
 
 			if ( $query->have_posts() ) {
@@ -310,14 +310,14 @@ if ( ! class_exists( 'b_posts' ) ) {
  */
 $block = new b_posts( $block );
 
-$overline       = $block->output( 'overline', 'overline' );
-$headline       = $block->output( 'headline', 'headline' );
-$text           = $block->output( 'text', 'text' );
-$posts          = $block->output( 'items_taxonomy', 'posts' );
-$button_1       = $block->output( 'button_1', 'button' );
-$filters        = $block->return_filters();
-$pagination     = $block->return_pagination();
-$active_filter  = $block->return_active_filter();
+$overline        = $block->output( 'overline', 'overline' );
+$headline        = $block->output( 'headline', 'headline' );
+$text            = $block->output( 'text', 'text' );
+$posts           = $block->output( 'items_taxonomy', 'posts' );
+$button_1        = $block->output( 'button_1', 'button' );
+$filters         = $block->return_filters();
+$pagination      = $block->return_pagination();
+$active_filter   = $block->return_active_filter();
 $filter_base_url = remove_query_arg( 'posts_category', get_pagenum_link( 1 ) );
 
 foreach ( $filters as &$filter ) {
