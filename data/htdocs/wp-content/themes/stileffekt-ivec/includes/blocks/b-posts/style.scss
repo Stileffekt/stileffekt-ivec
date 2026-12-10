@@ -235,6 +235,7 @@
     }
 
     .c-headline h3 {
+      font-size: #{fluid(16px, 24px)};
       margin: 0;
       color: var(--color-text-inverted);
       font-family: var(--font-default);
@@ -309,6 +310,7 @@
     .b__links {
       @include grid-column(20, 2);
     }
+
   }
 }
 
@@ -332,7 +334,8 @@
     }
 
     .c-post {
-      aspect-ratio: 1;
+      aspect-ratio: 4/3;
+      min-height: 0;
     }
   }
 
@@ -340,27 +343,6 @@
     .b-posts {
       .c-posts {
         grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
-
-      .c-post {
-        /*
-         * Etwas breiter als hoch.
-         * Für höhere Karten stattdessen 4 / 5 verwenden.
-         */
-        aspect-ratio: 1 / 1;
-        min-height: 0;
-      }
-
-      .c-post__content {
-
-        .c-headline h1,
-        .c-headline h2,
-        .c-headline h3,
-        .c-headline h4,
-        .c-headline h5,
-        .c-headline h6 {
-          font-size: #{fluid(24px, 34px)};
-        }
       }
     }
   }

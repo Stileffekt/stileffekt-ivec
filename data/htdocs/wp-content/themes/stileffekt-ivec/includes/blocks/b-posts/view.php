@@ -40,17 +40,18 @@
 
                     <?php if ( ! empty( $filters ) ): ?>
                         <div class="b__filters">
-                            <div class="c-buttons" role="group" aria-label="<?= esc_attr__( 'Filter posts by category', 'stilpress' ); ?>">
+                            <div class="c-buttons" role="group"
+                                 aria-label="<?= esc_attr__( 'Filter posts by category', 'stilpress' ); ?>">
                                 <a class="c-button<?= 0 === $active_filter ? ' is-active' : ''; ?>"
                                    href="<?= esc_url( $filter_base_url ); ?>"
-                                    <?= 0 === $active_filter ? 'aria-current="true"' : ''; ?>>
+                                        <?= 0 === $active_filter ? 'aria-current="true"' : ''; ?>>
                                     <?= esc_html__( 'All', 'stilpress' ); ?>
                                 </a>
 
                                 <?php foreach ( $filters as $filter ): ?>
                                     <a class="c-button<?= $active_filter === $filter['id'] ? ' is-active' : ''; ?>"
                                        href="<?= esc_url( $filter['url'] ); ?>"
-                                        <?= $active_filter === $filter['id'] ? 'aria-current="true"' : ''; ?>>
+                                            <?= $active_filter === $filter['id'] ? 'aria-current="true"' : ''; ?>>
                                         <?= esc_html( $filter['name'] ); ?>
                                     </a>
                                 <?php endforeach; ?>
@@ -76,23 +77,13 @@
                                 <div class="c-post__body">
 
                                     <?php if ( ! empty( $item['category'] ) ): ?>
-                                        <span class="c-post__label">
-        <?= esc_html( $item['category'] ); ?>
-    </span>
+                                        <span class="c-post__label"><?= esc_html( $item['category'] ); ?></span>
                                     <?php endif; ?>
 
                                     <div class="c-post__content">
                                         <?php if ( ! empty( $item['title'] ) ): ?>
                                             <?= $item['title']; ?>
                                         <?php endif; ?>
-
-                                        <span class="c-post__link">
-                    <span>Mehr erfahren</span>
-
-                    <?= stilpress__return_icon(
-                            'Arrow-Up-Right--Streamline-Ultimate'
-                    ); ?>
-                </span>
                                     </div>
 
                                 </div>
@@ -103,7 +94,8 @@
                     </div>
 
                     <?php if ( ! empty( $pagination ) ): ?>
-                        <nav class="c-posts-pagination" aria-label="<?= esc_attr__( 'Posts pagination', 'stilpress' ); ?>">
+                        <nav class="c-posts-pagination"
+                             aria-label="<?= esc_attr__( 'Posts pagination', 'stilpress' ); ?>">
                             <?php foreach ( $pagination as $page_link ): ?>
                                 <?= $page_link ?>
                             <?php endforeach; ?>
